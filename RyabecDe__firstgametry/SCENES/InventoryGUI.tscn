@@ -1,0 +1,330 @@
+[gd_scene load_steps=21 format=2]
+
+[ext_resource path="res://SCRIPTS/PLAYER/UI/InventoryPanel.gd" type="Script" id=1]
+[ext_resource path="res://SCRIPTS/PLAYER/UI/GridContainer.gd" type="Script" id=2]
+[ext_resource path="res://SCRIPTS/PLAYER/UI/HandContainer.gd" type="Script" id=3]
+[ext_resource path="res://SCENES/PLAYER/UI/HandSlot.tscn" type="PackedScene" id=4]
+[ext_resource path="res://SCRIPTS/PLAYER/UI/HeadContainer.gd" type="Script" id=5]
+[ext_resource path="res://SCRIPTS/PLAYER/UI/GlovesContainer.gd" type="Script" id=7]
+[ext_resource path="res://SCRIPTS/PLAYER/UI/PantsContainer.gd" type="Script" id=8]
+[ext_resource path="res://SCRIPTS/PLAYER/UI/BootsContainer.gd" type="Script" id=9]
+[ext_resource path="res://TEXTURES/UI/SLOTS/Inventory.png" type="Texture" id=10]
+[ext_resource path="res://ITEMS/OTHER/Coin/icon.png" type="Texture" id=11]
+[ext_resource path="res://SCENES/PLAYER/UI/FontTheme.tres" type="Theme" id=12]
+[ext_resource path="res://TEXTURES/UI/SLOTS/Slot.png" type="Texture" id=13]
+[ext_resource path="res://SCENES/PLAYER/UI/ScrollContainer.tscn" type="PackedScene" id=14]
+[ext_resource path="res://TEXTURES/UI/SLOTS/Gradient.png" type="Texture" id=15]
+
+[sub_resource type="Animation" id=97]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/path = NodePath("Blur/Inventory:color")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/keys = {
+"times": PoolRealArray( 0 ),
+"transitions": PoolRealArray( 1 ),
+"update": 0,
+"values": [ Color( 0, 0, 0, 0 ) ]
+}
+tracks/1/type = "value"
+tracks/1/path = NodePath("Blur:modulate")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/keys = {
+"times": PoolRealArray( 0 ),
+"transitions": PoolRealArray( 1 ),
+"update": 0,
+"values": [ Color( 1, 1, 1, 0 ) ]
+}
+tracks/2/type = "value"
+tracks/2/path = NodePath("Blur/Dimming:color")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/keys = {
+"times": PoolRealArray( 0 ),
+"transitions": PoolRealArray( 1 ),
+"update": 0,
+"values": [ Color( 0, 0, 0, 0.294118 ) ]
+}
+
+[sub_resource type="Animation" id=98]
+resource_name = "appear"
+tracks/0/type = "value"
+tracks/0/path = NodePath("Blur:modulate")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/keys = {
+"times": PoolRealArray( 0, 1 ),
+"transitions": PoolRealArray( 1, 1 ),
+"update": 0,
+"values": [ Color( 1, 1, 1, 0 ), Color( 1, 1, 1, 1 ) ]
+}
+
+[sub_resource type="Shader" id=105]
+code = "shader_type canvas_item;
+
+uniform float lod: hint_range(0.0, 5) = 1;
+
+void fragment(){
+	vec4 color = texture(SCREEN_TEXTURE, SCREEN_UV, lod);
+	COLOR = color;
+}"
+
+[sub_resource type="ShaderMaterial" id=106]
+shader = SubResource( 105 )
+shader_param/lod = 1.0
+
+[sub_resource type="Shader" id=107]
+code = "shader_type canvas_item;
+uniform sampler2D tex_frg_2;
+
+void fragment() {
+// Color:3
+	vec3 n_out3p0 = vec3(1.000000, 0.000000, 0.000000);
+	float n_out3p1 = 1.000000;
+
+// Texture:2
+	vec4 tex_frg_2_read = texture(tex_frg_2, UV.xy);
+	vec4 output1 = vec4(tex_frg_2_read.rgb, tex_frg_2_read.a);
+
+// Output:0
+	COLOR = output1;
+
+}"
+
+[sub_resource type="ShaderMaterial" id=108]
+shader = SubResource( 107 )
+shader_param/tex_frg_2 = ExtResource( 15 )
+
+[node name="InventoryGUI" type="CanvasLayer"]
+pause_mode = 2
+layer = 128
+script = ExtResource( 1 )
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
+pause_mode = 2
+anims/RESET = SubResource( 97 )
+anims/appear = SubResource( 98 )
+
+[node name="Blur" type="ColorRect" parent="."]
+modulate = Color( 1, 1, 1, 0 )
+material = SubResource( 106 )
+anchor_right = 1.0
+anchor_bottom = 1.0
+
+[node name="Dimming" type="ColorRect" parent="Blur"]
+anchor_right = 1.0
+anchor_bottom = 1.0
+color = Color( 0, 0, 0, 0.294118 )
+
+[node name="Inventory" type="TextureRect" parent="Blur"]
+pause_mode = 2
+anchor_bottom = 1.0
+margin_left = 121.0
+margin_top = 138.0
+margin_right = 594.0
+margin_bottom = -197.0
+theme = ExtResource( 12 )
+texture = ExtResource( 10 )
+expand = true
+stretch_mode = 1
+
+[node name="ScrollContainer" type="ScrollContainer" parent="Blur/Inventory"]
+anchor_right = 1.0
+anchor_bottom = 1.0
+margin_left = 150.0
+margin_top = 10.0
+margin_right = -10.0
+margin_bottom = -10.0
+scroll_horizontal_enabled = false
+
+[node name="InventoryGrid" type="GridContainer" parent="Blur/Inventory/ScrollContainer"]
+pause_mode = 2
+self_modulate = Color( 0, 0, 0, 1 )
+margin_right = 313.0
+rect_clip_content = true
+size_flags_horizontal = 3
+script = ExtResource( 2 )
+
+[node name="Hands" type="GridContainer" parent="Blur/Inventory"]
+anchor_bottom = 1.0
+margin_left = 80.0
+margin_top = 10.0
+margin_right = 140.0
+margin_bottom = -145.0
+theme = ExtResource( 12 )
+custom_constants/vseparation = 4
+custom_constants/hseparation = 0
+
+[node name="ScrollContainer6" type="ScrollContainer" parent="Blur/Inventory/Hands"]
+margin_right = 60.0
+margin_bottom = 60.0
+hint_tooltip = "Right Hand"
+scroll_horizontal_enabled = false
+scroll_vertical_enabled = false
+script = ExtResource( 3 )
+
+[node name="TextureRect" type="TextureRect" parent="Blur/Inventory/Hands/ScrollContainer6"]
+margin_right = 60.0
+margin_bottom = 60.0
+texture = ExtResource( 13 )
+
+[node name="Icon" type="TextureRect" parent="Blur/Inventory/Hands/ScrollContainer6/TextureRect"]
+anchor_right = 1.0
+anchor_bottom = 1.0
+stretch_mode = 6
+
+[node name="TextureRect2" type="ColorRect" parent="Blur/Inventory/Hands/ScrollContainer6/TextureRect"]
+visible = false
+anchor_right = 1.0
+anchor_bottom = 1.0
+color = Color( 0.227451, 0.227451, 0.227451, 0.509804 )
+
+[node name="ScrollContainer7" type="ScrollContainer" parent="Blur/Inventory/Hands"]
+margin_top = 64.0
+margin_right = 60.0
+margin_bottom = 124.0
+hint_tooltip = "Left Hand"
+scroll_horizontal_enabled = false
+scroll_vertical_enabled = false
+script = ExtResource( 3 )
+
+[node name="TextureRect" type="TextureRect" parent="Blur/Inventory/Hands/ScrollContainer7"]
+margin_right = 60.0
+margin_bottom = 60.0
+texture = ExtResource( 13 )
+
+[node name="Icon" type="TextureRect" parent="Blur/Inventory/Hands/ScrollContainer7/TextureRect"]
+anchor_right = 1.0
+anchor_bottom = 1.0
+stretch_mode = 6
+flip_h = true
+
+[node name="TextureRect2" type="ColorRect" parent="Blur/Inventory/Hands/ScrollContainer7/TextureRect"]
+visible = false
+anchor_right = 1.0
+anchor_bottom = 1.0
+color = Color( 0.227451, 0.227451, 0.227451, 0.509804 )
+
+[node name="HotSlots" type="GridContainer" parent="Blur/Inventory"]
+anchor_bottom = 1.0
+margin_left = 80.0
+margin_top = 138.0
+margin_right = 140.0
+margin_bottom = 47.0
+theme = ExtResource( 12 )
+custom_constants/vseparation = 4
+custom_constants/hseparation = 0
+
+[node name="Container1" parent="Blur/Inventory/HotSlots" instance=ExtResource( 14 )]
+hint_tooltip = "First Slot"
+scroll_horizontal_enabled = false
+scroll_vertical_enabled = false
+
+[node name="Container2" parent="Blur/Inventory/HotSlots" instance=ExtResource( 14 )]
+margin_top = 64.0
+margin_bottom = 124.0
+hint_tooltip = "Second Slot"
+scroll_horizontal_enabled = false
+scroll_vertical_enabled = false
+
+[node name="Container3" parent="Blur/Inventory/HotSlots" instance=ExtResource( 14 )]
+margin_top = 128.0
+margin_bottom = 188.0
+hint_tooltip = "Third Slot"
+scroll_horizontal_enabled = false
+scroll_vertical_enabled = false
+
+[node name="Armor" type="GridContainer" parent="Blur/Inventory"]
+anchor_bottom = 1.0
+margin_left = 10.0
+margin_top = 10.0
+margin_right = 70.0
+margin_bottom = 47.0
+theme = ExtResource( 12 )
+custom_constants/vseparation = 4
+custom_constants/hseparation = 0
+
+[node name="Container1" parent="Blur/Inventory/Armor" instance=ExtResource( 4 )]
+margin_right = 60.0
+margin_bottom = 60.0
+hint_tooltip = "Helmet"
+script = ExtResource( 5 )
+
+[node name="Container2" parent="Blur/Inventory/Armor" instance=ExtResource( 4 )]
+margin_top = 64.0
+margin_right = 60.0
+margin_bottom = 124.0
+hint_tooltip = "Breastplate"
+
+[node name="Container3" parent="Blur/Inventory/Armor" instance=ExtResource( 4 )]
+margin_top = 128.0
+margin_right = 60.0
+margin_bottom = 188.0
+hint_tooltip = "Gloves"
+script = ExtResource( 7 )
+
+[node name="Container4" parent="Blur/Inventory/Armor" instance=ExtResource( 4 )]
+margin_top = 192.0
+margin_right = 60.0
+margin_bottom = 252.0
+hint_tooltip = "Leggings"
+script = ExtResource( 8 )
+
+[node name="Container5" parent="Blur/Inventory/Armor" instance=ExtResource( 4 )]
+margin_top = 256.0
+margin_right = 60.0
+margin_bottom = 316.0
+hint_tooltip = "Boots"
+script = ExtResource( 9 )
+
+[node name="ColorRect" type="ColorRect" parent="Blur/Inventory"]
+self_modulate = Color( 0, 0.0313726, 0, 0.352941 )
+material = SubResource( 108 )
+anchor_right = 1.0
+anchor_bottom = 1.0
+margin_left = 150.0
+margin_top = 10.0
+margin_right = -10.0
+margin_bottom = -10.0
+mouse_filter = 2
+color = Color( 0, 0, 0, 1 )
+
+[node name="Money" type="TextureRect" parent="Blur/Inventory"]
+anchor_top = 1.0
+anchor_right = 0.317
+anchor_bottom = 1.0
+margin_left = 44.0
+margin_top = -42.0
+margin_right = -85.941
+margin_bottom = -22.0
+hint_tooltip = "Money"
+theme = ExtResource( 12 )
+texture = ExtResource( 11 )
+stretch_mode = 4
+
+[node name="Cash" type="Label" parent="Blur/Inventory"]
+use_parent_material = true
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+margin_left = -402.0
+margin_top = -37.0
+margin_right = -391.0
+margin_bottom = -27.0
+theme = ExtResource( 12 )
+custom_colors/font_color = Color( 1, 0.768627, 0, 1 )
+custom_colors/font_color_shadow = Color( 0, 0, 0, 1 )
+custom_constants/shadow_offset_x = 1
+custom_constants/shadow_offset_y = 1
+text = "0"

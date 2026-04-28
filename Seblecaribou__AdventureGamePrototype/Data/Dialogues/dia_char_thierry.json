@@ -1,0 +1,39 @@
+{
+	"dialogues":
+	[
+		{
+			"quest_id":"q00",
+			"steps":
+			[
+				{
+					"step_id":"ste001",
+					"objectives": 
+					[
+						{
+							"objective_id" : "obj01",
+							"character_id" : "char_biquievre",
+							"character_speaker_id" : "char_chiro",
+							"content" : 
+							[
+								"Hello.", 
+								"My Name is Detective Chiro.",
+								"I'm investigating a [bold]very strange case[/bold]!"
+							]
+						},
+						{
+							"objective_id" : "obj01",
+							"character_id" : "char_thierry",
+							"character_speaker_id" : "char_thierry",
+							"content" : 
+							[
+								"Good morning, Monsieur...Chiro.", 
+								"And welcome to Hotel Misterygolot.",
+								"How long will you stay with us?"
+							]
+						}
+					]
+				}
+			]
+		}
+	]
+}

@@ -1,0 +1,121 @@
+[gd_resource type="Theme" load_steps=15 format=3 uid="uid://cgx8le3k3ns2y"]
+
+[ext_resource type="FontFile" uid="uid://bss1p4jr2r86" path="res://Themes/tilda-sans_regular.ttf" id="2_o11of"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_tjaly"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_1uhw1"]
+bg_color = Color(0.4, 0.4, 0.4, 1)
+corner_radius_top_left = 10
+corner_radius_top_right = 10
+corner_radius_bottom_right = 10
+corner_radius_bottom_left = 10
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_f3dr6"]
+bg_color = Color(0.4, 0.4, 0.4, 1)
+corner_radius_top_left = 10
+corner_radius_top_right = 10
+corner_radius_bottom_right = 10
+corner_radius_bottom_left = 10
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_rw1sy"]
+bg_color = Color(0.34902, 0.34902, 0.34902, 1)
+corner_radius_top_left = 10
+corner_radius_top_right = 10
+corner_radius_bottom_right = 10
+corner_radius_bottom_left = 10
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_qydnc"]
+bg_color = Color(0.45098, 0.45098, 0.45098, 1)
+corner_radius_top_left = 10
+corner_radius_top_right = 10
+corner_radius_bottom_right = 10
+corner_radius_bottom_left = 10
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_151lx"]
+bg_color = Color(0.6, 0.6, 0.6, 0)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_0fdf6"]
+content_margin_left = 10.0
+bg_color = Color(0.2, 0.2, 0.2, 1)
+corner_radius_top_left = 5
+corner_radius_top_right = 5
+corner_radius_bottom_right = 5
+corner_radius_bottom_left = 5
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_7m6ra"]
+content_margin_left = 10.0
+bg_color = Color(0.2, 0.2, 0.2, 1)
+corner_radius_top_left = 5
+corner_radius_top_right = 5
+corner_radius_bottom_right = 5
+corner_radius_bottom_left = 5
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_2hvnu"]
+content_margin_left = 10.0
+bg_color = Color(0.301961, 0.301961, 0.301961, 1)
+corner_radius_top_left = 5
+corner_radius_top_right = 5
+corner_radius_bottom_right = 5
+corner_radius_bottom_left = 5
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_ja0gm"]
+bg_color = Color(0.14902, 0.14902, 0.14902, 1)
+corner_radius_top_left = 10
+corner_radius_top_right = 10
+corner_radius_bottom_right = 10
+corner_radius_bottom_left = 10
+shadow_color = Color(0, 0, 0, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_eh880"]
+content_margin_left = 10.0
+content_margin_top = 0.0
+content_margin_right = 0.0
+content_margin_bottom = 0.0
+bg_color = Color(0.34902, 0.34902, 0.34902, 1)
+border_color = Color(0.8, 0.8, 0.8, 0)
+corner_radius_top_left = 10
+corner_radius_top_right = 10
+corner_radius_bottom_right = 10
+corner_radius_bottom_left = 10
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_dipiw"]
+content_margin_left = 10.0
+content_margin_top = 0.0
+content_margin_right = 0.0
+content_margin_bottom = 0.0
+bg_color = Color(0.34902, 0.34902, 0.34902, 1)
+border_color = Color(0.8, 0.8, 0.8, 0)
+corner_radius_top_left = 10
+corner_radius_top_right = 10
+corner_radius_bottom_right = 10
+corner_radius_bottom_left = 10
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_n66dt"]
+content_margin_left = 10.0
+content_margin_top = 0.0
+content_margin_right = 0.0
+content_margin_bottom = 0.0
+bg_color = Color(0.34902, 0.34902, 0.34902, 1)
+corner_radius_top_left = 10
+corner_radius_top_right = 10
+corner_radius_bottom_right = 10
+corner_radius_bottom_left = 10
+
+[resource]
+resource_local_to_scene = true
+default_font = ExtResource("2_o11of")
+default_font_size = 16
+Button/styles/disabled = SubResource("StyleBoxFlat_tjaly")
+Button/styles/focus = SubResource("StyleBoxFlat_1uhw1")
+Button/styles/hover = SubResource("StyleBoxFlat_f3dr6")
+Button/styles/normal = SubResource("StyleBoxFlat_rw1sy")
+Button/styles/pressed = SubResource("StyleBoxFlat_qydnc")
+Label/styles/normal = SubResource("StyleBoxFlat_151lx")
+LineEdit/styles/focus = SubResource("StyleBoxFlat_0fdf6")
+LineEdit/styles/normal = SubResource("StyleBoxFlat_7m6ra")
+LineEdit/styles/read_only = SubResource("StyleBoxFlat_2hvnu")
+Panel/styles/panel = SubResource("StyleBoxFlat_ja0gm")
+TextEdit/styles/focus = SubResource("StyleBoxFlat_eh880")
+TextEdit/styles/normal = SubResource("StyleBoxFlat_dipiw")
+TextEdit/styles/read_only = SubResource("StyleBoxFlat_n66dt")

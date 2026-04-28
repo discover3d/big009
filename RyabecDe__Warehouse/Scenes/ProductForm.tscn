@@ -1,0 +1,94 @@
+[gd_scene load_steps=4 format=3 uid="uid://dmvo85be0xxam"]
+
+[ext_resource type="Theme" uid="uid://cgx8le3k3ns2y" path="res://Themes/Theme.tres" id="1_844c1"]
+[ext_resource type="PackedScene" uid="uid://duvn243hsv7p6" path="res://Scenes/columnpanel.tscn" id="2_efm1g"]
+[ext_resource type="Script" path="res://Scripts/ProductForm.gd" id="2_fi4we"]
+
+[node name="Control" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("1_844c1")
+script = ExtResource("2_fi4we")
+
+[node name="ColorRect" type="ColorRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.2, 0.2, 0.2, 1)
+
+[node name="Label" type="Label" parent="ColorRect"]
+layout_mode = 0
+offset_left = 114.0
+offset_top = 42.0
+offset_right = 313.0
+offset_bottom = 88.0
+theme_override_font_sizes/font_size = 35
+text = "Информация о продукте"
+
+[node name="ColorRect2" type="ColorRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = 125.0
+offset_bottom = -92.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.101961, 0.101961, 0.101961, 1)
+
+[node name="ScrollContainer" type="ScrollContainer" parent="ColorRect2"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 16.0
+offset_top = 17.0
+offset_right = -16.0
+offset_bottom = -17.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="GridContainer" type="GridContainer" parent="ColorRect2/ScrollContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+theme_override_constants/h_separation = 3
+theme_override_constants/v_separation = 3
+columns = 2
+
+[node name="Panel" parent="ColorRect2/ScrollContainer/GridContainer" instance=ExtResource("2_efm1g")]
+layout_mode = 2
+
+[node name="Panel2" parent="ColorRect2/ScrollContainer/GridContainer" instance=ExtResource("2_efm1g")]
+layout_mode = 2
+
+[node name="Panel3" parent="ColorRect2/ScrollContainer/GridContainer" instance=ExtResource("2_efm1g")]
+layout_mode = 2
+
+[node name="Panel4" parent="ColorRect2/ScrollContainer/GridContainer" instance=ExtResource("2_efm1g")]
+layout_mode = 2
+
+[node name="Panel5" parent="ColorRect2/ScrollContainer/GridContainer" instance=ExtResource("2_efm1g")]
+layout_mode = 2
+
+[node name="Panel6" parent="ColorRect2/ScrollContainer/GridContainer" instance=ExtResource("2_efm1g")]
+layout_mode = 2
+
+[node name="Panel7" parent="ColorRect2/ScrollContainer/GridContainer" instance=ExtResource("2_efm1g")]
+layout_mode = 2
+
+[node name="Panel8" parent="ColorRect2/ScrollContainer/GridContainer" instance=ExtResource("2_efm1g")]
+layout_mode = 2
+
+[node name="Panel9" parent="ColorRect2/ScrollContainer/GridContainer" instance=ExtResource("2_efm1g")]
+layout_mode = 2
+
+[node name="Panel10" parent="ColorRect2/ScrollContainer/GridContainer" instance=ExtResource("2_efm1g")]
+layout_mode = 2

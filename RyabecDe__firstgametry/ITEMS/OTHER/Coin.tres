@@ -1,0 +1,21 @@
+[gd_resource type="Resource" load_steps=3 format=2]
+
+[ext_resource path="res://ITEMS/Item.gd" type="Script" id=1]
+[ext_resource path="res://ITEMS/OTHER/Coin/icon.png" type="Texture" id=2]
+
+[resource]
+script = ExtResource( 1 )
+Name = "Coin"
+Id = "coin"
+Type = "Usable"
+Quality = 0
+Stackable = true
+MaxStack = 10000000000000000
+Weight = 0
+Unique = false
+Questable = false
+OneHand = true
+Enchantment = {
+}
+icon = ExtResource( 2 )
+hit_frame = 0

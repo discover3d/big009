@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="Autorized" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://Resources/Autorized.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+Name = "Дмитрий"
+Surname = "Рощин"
+Fatherhood = "Алексеевич"
+Telephone = "+380964218732"
+Email = "dimitriy1998@gmail.com"
+Login = "diman1998"
+Password = "123321"
+Role = "Buyer"
+Orders = []
+Basket = []

@@ -1,0 +1,15 @@
+Button
+Label
+TileMap
+GPUParticles2D
+VisibleOnScreenNotifier2D
+TouchScreenButton
+Marker2D
+Node2D
+AudioStreamPlayer2D
+Node
+Camera2D
+Sprite2D
+ParallaxLayer
+ParallaxBackground
+StaticBody2D

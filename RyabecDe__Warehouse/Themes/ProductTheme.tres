@@ -1,0 +1,80 @@
+[gd_resource type="Theme" load_steps=9 format=3 uid="uid://bfkl3ylqsx28k"]
+
+[ext_resource type="FontFile" uid="uid://bss1p4jr2r86" path="res://Themes/tilda-sans_regular.ttf" id="2_ocohq"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_ycr77"]
+content_margin_left = 10.0
+content_margin_top = 10.0
+content_margin_right = 10.0
+content_margin_bottom = 10.0
+bg_color = Color(0.101961, 0.101961, 0.101961, 1)
+corner_radius_top_left = 10
+corner_radius_top_right = 10
+corner_radius_bottom_right = 10
+corner_radius_bottom_left = 10
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_4rs16"]
+content_margin_left = 10.0
+content_margin_top = 10.0
+content_margin_right = 10.0
+content_margin_bottom = 10.0
+bg_color = Color(0.180392, 0.180392, 0.180392, 1)
+corner_radius_top_left = 10
+corner_radius_top_right = 10
+corner_radius_bottom_right = 10
+corner_radius_bottom_left = 10
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_gv0mm"]
+content_margin_left = 10.0
+content_margin_top = 10.0
+content_margin_right = 10.0
+content_margin_bottom = 10.0
+bg_color = Color(0.14902, 0.14902, 0.14902, 1)
+corner_radius_top_left = 10
+corner_radius_top_right = 10
+corner_radius_bottom_right = 10
+corner_radius_bottom_left = 10
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_ia545"]
+content_margin_left = 10.0
+bg_color = Color(0.25098, 0.25098, 0.25098, 1)
+corner_radius_top_left = 10
+corner_radius_top_right = 10
+corner_radius_bottom_right = 10
+corner_radius_bottom_left = 10
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_k3qta"]
+content_margin_left = 10.0
+bg_color = Color(0.2, 0.2, 0.2, 1)
+corner_radius_top_left = 10
+corner_radius_top_right = 10
+corner_radius_bottom_right = 10
+corner_radius_bottom_left = 10
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_tkj4d"]
+content_margin_left = 10.0
+bg_color = Color(0.2, 0.2, 0.2, 1)
+corner_radius_top_left = 10
+corner_radius_top_right = 10
+corner_radius_bottom_right = 10
+corner_radius_bottom_left = 10
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_u72vb"]
+
+[resource]
+default_font = ExtResource("2_ocohq")
+default_font_size = 0
+Button/styles/disabled = null
+Button/styles/focus = SubResource("StyleBoxFlat_ycr77")
+Button/styles/hover = SubResource("StyleBoxFlat_4rs16")
+Button/styles/normal = SubResource("StyleBoxFlat_gv0mm")
+Button/styles/pressed = SubResource("StyleBoxFlat_ia545")
+LineEdit/styles/focus = SubResource("StyleBoxFlat_k3qta")
+LineEdit/styles/normal = SubResource("StyleBoxFlat_k3qta")
+LineEdit/styles/read_only = SubResource("StyleBoxFlat_k3qta")
+OptionButton/styles/focus = SubResource("StyleBoxFlat_ycr77")
+OptionButton/styles/hover = SubResource("StyleBoxFlat_4rs16")
+OptionButton/styles/normal = SubResource("StyleBoxFlat_tkj4d")
+OptionButton/styles/pressed = SubResource("StyleBoxFlat_ia545")
+Panel/styles/panel = SubResource("StyleBoxFlat_u72vb")
+PopupPanel/styles/panel = SubResource("StyleBoxFlat_4rs16")

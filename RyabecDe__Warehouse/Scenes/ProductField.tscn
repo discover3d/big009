@@ -1,0 +1,108 @@
+[gd_scene load_steps=4 format=3 uid="uid://chnphfie3sdlf"]
+
+[ext_resource type="Script" path="res://Scripts/ProductField.gd" id="1_d0ila"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_g5nt8"]
+bg_color = Color(0.6, 0.6, 0.6, 0)
+
+[sub_resource type="Theme" id="Theme_nppox"]
+CheckBox/styles/disabled = SubResource("StyleBoxFlat_g5nt8")
+CheckBox/styles/focus = SubResource("StyleBoxFlat_g5nt8")
+CheckBox/styles/hover = SubResource("StyleBoxFlat_g5nt8")
+CheckBox/styles/hover_pressed = SubResource("StyleBoxFlat_g5nt8")
+CheckBox/styles/normal = SubResource("StyleBoxFlat_g5nt8")
+CheckBox/styles/pressed = SubResource("StyleBoxFlat_g5nt8")
+
+[node name="Button" type="Button"]
+custom_minimum_size = Vector2(750, 50)
+anchors_preset = 10
+anchor_right = 1.0
+offset_bottom = 8.0
+grow_horizontal = 2
+size_flags_horizontal = 3
+size_flags_vertical = 0
+alignment = 0
+script = ExtResource("1_d0ila")
+
+[node name="HBoxContainer2" type="HBoxContainer" parent="."]
+clip_contents = true
+layout_mode = 1
+anchors_preset = 4
+anchor_top = 0.5
+anchor_bottom = 0.5
+offset_left = 24.0
+offset_top = -20.0
+offset_right = 172.0
+offset_bottom = 20.0
+grow_vertical = 2
+theme_override_constants/separation = 10
+alignment = 1
+
+[node name="CheckBox" type="CheckBox" parent="HBoxContainer2"]
+visible = false
+self_modulate = Color(0.501961, 0.501961, 0.501961, 1)
+clip_contents = true
+custom_minimum_size = Vector2(25, 25)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+theme = SubResource("Theme_nppox")
+alignment = 1
+icon_alignment = 1
+
+[node name="ProductName" type="Label" parent="HBoxContainer2"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 20
+text = "Product Info"
+
+[node name="Producer" type="Label" parent="."]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -65.0
+offset_top = -15.5
+offset_right = 65.0
+offset_bottom = 15.5
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_font_sizes/font_size = 20
+text = "Producer"
+horizontal_alignment = 1
+
+[node name="HBoxContainer" type="HBoxContainer" parent="."]
+layout_mode = 1
+anchors_preset = 6
+anchor_left = 1.0
+anchor_top = 0.5
+anchor_right = 1.0
+anchor_bottom = 0.5
+offset_left = -162.0
+offset_top = -20.0
+offset_right = -32.0
+offset_bottom = 20.0
+grow_horizontal = 0
+grow_vertical = 2
+
+[node name="Price" type="Label" parent="HBoxContainer"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 20
+text = "Product Price"
+horizontal_alignment = 2
+
+[node name="BuyerAdd" type="Button" parent="HBoxContainer"]
+visible = false
+custom_minimum_size = Vector2(40, 0)
+layout_mode = 2
+
+[node name="ManagerDelete" type="Button" parent="HBoxContainer"]
+visible = false
+custom_minimum_size = Vector2(40, 0)
+layout_mode = 2
+
+[node name="ManagerEdit" type="Button" parent="HBoxContainer"]
+visible = false
+custom_minimum_size = Vector2(40, 0)
+layout_mode = 2

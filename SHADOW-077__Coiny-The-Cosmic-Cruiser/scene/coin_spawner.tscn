@@ -1,0 +1,20 @@
+[gd_scene load_steps=2 format=3 uid="uid://hosqkmsah7s0"]
+
+[ext_resource type="Script" path="res://scripts/coin_spawner.gd" id="1_kgcy0"]
+
+[node name="coin_spawner" type="Node2D"]
+script = ExtResource("1_kgcy0")
+
+[node name="Timer" type="Timer" parent="."]
+autostart = true
+
+[node name="pos_x2" type="Marker2D" parent="."]
+position = Vector2(1104, 56)
+
+[node name="pos_x1" type="Marker2D" parent="."]
+position = Vector2(924, 59)
+
+[node name="pos_y" type="Marker2D" parent="."]
+position = Vector2(1005, 479)
+
+[connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]

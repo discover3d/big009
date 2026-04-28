@@ -1,0 +1,183 @@
+[gd_scene load_steps=7 format=3 uid="uid://4crubhyxb7ta"]
+
+[ext_resource type="Theme" uid="uid://cgx8le3k3ns2y" path="res://Themes/Theme.tres" id="1_fqt6h"]
+[ext_resource type="Shader" path="res://Shader/gradient.gdshader" id="1_gou1m"]
+[ext_resource type="Script" path="res://Scripts/registration.gd" id="3_vutkr"]
+[ext_resource type="Texture2D" uid="uid://uttotv8ktq5s" path="res://Icons/back.png" id="4_muhrt"]
+[ext_resource type="Script" path="res://Scripts/button.gd" id="5_okgjh"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_8dwfj"]
+shader = ExtResource("1_gou1m")
+shader_parameter/color_to = Vector3(0.05, 0.05, 0.05)
+
+[node name="Control" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("1_fqt6h")
+
+[node name="#BackgroundColor" type="ColorRect" parent="."]
+material = SubResource("ShaderMaterial_8dwfj")
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.219608, 0.219608, 0.219608, 1)
+
+[node name="#MainPanel" type="Panel" parent="."]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -271.0
+offset_top = -127.0
+offset_right = 271.0
+offset_bottom = 127.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("3_vutkr")
+
+[node name="VBoxContainer" type="Control" parent="#MainPanel"]
+clip_contents = true
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 10.0
+offset_top = 10.0
+offset_right = -10.0
+offset_bottom = -10.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="#Back" type="Button" parent="#MainPanel/VBoxContainer"]
+modulate = Color(0.34902, 0.34902, 0.34902, 1)
+clip_contents = true
+custom_minimum_size = Vector2(25, 25)
+layout_mode = 2
+offset_right = 25.0
+offset_bottom = 25.0
+size_flags_horizontal = 0
+size_flags_vertical = 0
+icon = ExtResource("4_muhrt")
+flat = true
+expand_icon = true
+script = ExtResource("5_okgjh")
+
+[node name="ColorRect" type="ColorRect" parent="#MainPanel/VBoxContainer"]
+custom_minimum_size = Vector2(1, 1)
+layout_mode = 1
+anchors_preset = 10
+anchor_right = 1.0
+offset_top = 31.0
+offset_bottom = 32.0
+grow_horizontal = 2
+color = Color(0.34902, 0.34902, 0.34902, 1)
+
+[node name="GridContainer" type="GridContainer" parent="#MainPanel/VBoxContainer"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = 40.0
+offset_bottom = -40.0
+grow_horizontal = 2
+grow_vertical = 2
+columns = 2
+
+[node name="#Name" type="LineEdit" parent="#MainPanel/VBoxContainer/GridContainer"]
+clip_contents = true
+custom_minimum_size = Vector2(0, 30)
+layout_mode = 2
+size_flags_horizontal = 3
+mouse_force_pass_scroll_events = false
+placeholder_text = "Имя"
+
+[node name="#Surname" type="LineEdit" parent="#MainPanel/VBoxContainer/GridContainer"]
+custom_minimum_size = Vector2(0, 30)
+layout_mode = 2
+size_flags_horizontal = 3
+placeholder_text = "Фамилия"
+
+[node name="#Fatherhood" type="LineEdit" parent="#MainPanel/VBoxContainer/GridContainer"]
+clip_contents = true
+custom_minimum_size = Vector2(0, 30)
+layout_mode = 2
+size_flags_horizontal = 3
+mouse_force_pass_scroll_events = false
+placeholder_text = "Отчество"
+
+[node name="#Login" type="LineEdit" parent="#MainPanel/VBoxContainer/GridContainer"]
+clip_contents = true
+custom_minimum_size = Vector2(0, 30)
+layout_mode = 2
+size_flags_horizontal = 3
+mouse_force_pass_scroll_events = false
+placeholder_text = "Логин"
+
+[node name="#Telephone" type="LineEdit" parent="#MainPanel/VBoxContainer/GridContainer"]
+custom_minimum_size = Vector2(0, 30)
+layout_mode = 2
+size_flags_horizontal = 3
+placeholder_text = "Номер телефона"
+
+[node name="#Email" type="LineEdit" parent="#MainPanel/VBoxContainer/GridContainer"]
+clip_contents = true
+custom_minimum_size = Vector2(0, 30)
+layout_mode = 2
+size_flags_horizontal = 3
+mouse_force_pass_scroll_events = false
+placeholder_text = "E-mail"
+
+[node name="#Password" type="LineEdit" parent="#MainPanel/VBoxContainer/GridContainer"]
+clip_contents = true
+custom_minimum_size = Vector2(0, 30)
+layout_mode = 2
+size_flags_horizontal = 3
+mouse_force_pass_scroll_events = false
+placeholder_text = "Пароль"
+secret = true
+
+[node name="#ConPassword" type="LineEdit" parent="#MainPanel/VBoxContainer/GridContainer"]
+custom_minimum_size = Vector2(0, 30)
+layout_mode = 2
+size_flags_horizontal = 3
+placeholder_text = "Подтвердите пароль"
+secret = true
+
+[node name="ErrorLabel" type="Label" parent="#MainPanel/VBoxContainer"]
+modulate = Color(1, 0, 0, 1)
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -0.5
+offset_top = -52.0
+offset_right = 0.5
+offset_bottom = -32.0
+grow_horizontal = 2
+grow_vertical = 0
+
+[node name="#Continue" type="Button" parent="#MainPanel/VBoxContainer"]
+custom_minimum_size = Vector2(0, 30)
+layout_mode = 1
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -131.0
+offset_top = -30.0
+grow_horizontal = 0
+grow_vertical = 0
+size_flags_vertical = 10
+text = "Создать аккаунт"

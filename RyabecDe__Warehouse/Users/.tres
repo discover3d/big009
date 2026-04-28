@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="Autorized" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://Resources/Autorized.gd" id="1_b3vg7"]
+
+[resource]
+script = ExtResource("1_b3vg7")
+Name = ""
+Surname = ""
+Fatherhood = ""
+Telephone = ""
+Email = ""
+Login = ""
+Password = "123"
+Role = "Buyer"
+Orders = []
+Basket = []

@@ -1,0 +1,126 @@
+[gd_scene load_steps=8 format=3 uid="uid://c3aefgvemwaas"]
+
+[ext_resource type="Theme" uid="uid://bfkl3ylqsx28k" path="res://Themes/ProductTheme.tres" id="1_d2eix"]
+[ext_resource type="Script" path="res://Scripts/categories.gd" id="2_7lk04"]
+[ext_resource type="Shader" path="res://Shader/gradient.gdshader" id="3_fwocg"]
+[ext_resource type="Texture2D" uid="uid://b2m5j60tqbbbq" path="res://Icons/search.png" id="4_ileaj"]
+[ext_resource type="Texture2D" uid="uid://uttotv8ktq5s" path="res://Icons/back.png" id="4_uiv63"]
+[ext_resource type="Script" path="res://Scripts/button.gd" id="5_a5bde"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_8dwfj"]
+shader = ExtResource("3_fwocg")
+shader_parameter/color_to = Vector3(0.05, 0.05, 0.05)
+
+[node name="Control" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("1_d2eix")
+script = ExtResource("2_7lk04")
+
+[node name="#BackgroundColor" type="ColorRect" parent="."]
+material = SubResource("ShaderMaterial_8dwfj")
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = 152.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.219608, 0.219608, 0.219608, 1)
+
+[node name="ScrollContainer" type="ScrollContainer" parent="#BackgroundColor"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 16.0
+offset_top = 14.0
+offset_right = -16.0
+offset_bottom = -14.0
+grow_horizontal = 2
+grow_vertical = 2
+horizontal_scroll_mode = 0
+
+[node name="GridContainer" type="GridContainer" parent="#BackgroundColor/ScrollContainer"]
+clip_contents = true
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+columns = 2
+
+[node name="#SearchPanel" type="Panel" parent="."]
+self_modulate = Color(0.270588, 0.270588, 0.270588, 1)
+layout_mode = 1
+anchors_preset = 10
+anchor_right = 1.0
+offset_bottom = 152.0
+grow_horizontal = 2
+
+[node name="#Back" type="Button" parent="#SearchPanel"]
+modulate = Color(0.34902, 0.34902, 0.34902, 1)
+clip_contents = true
+custom_minimum_size = Vector2(25, 25)
+layout_mode = 0
+offset_left = 87.0
+offset_top = 29.0
+offset_right = 133.0
+offset_bottom = 75.0
+size_flags_horizontal = 0
+size_flags_vertical = 0
+icon = ExtResource("4_uiv63")
+flat = true
+icon_alignment = 1
+expand_icon = true
+script = ExtResource("5_a5bde")
+
+[node name="LineEdit" type="LineEdit" parent="#SearchPanel"]
+layout_mode = 1
+anchors_preset = 10
+anchor_right = 1.0
+offset_left = 153.0
+offset_top = 38.0
+offset_right = -153.0
+offset_bottom = 66.0
+grow_horizontal = 2
+placeholder_text = "Поиск"
+
+[node name="TextureRect" type="TextureRect" parent="#SearchPanel/LineEdit"]
+self_modulate = Color(0.501961, 0.501961, 0.501961, 1)
+layout_mode = 1
+anchors_preset = 6
+anchor_left = 1.0
+anchor_top = 0.5
+anchor_right = 1.0
+anchor_bottom = 0.5
+offset_left = -30.0
+offset_top = -11.0
+offset_right = -8.0
+offset_bottom = 11.0
+grow_horizontal = 0
+grow_vertical = 2
+texture = ExtResource("4_ileaj")
+expand_mode = 1
+
+[node name="Label" type="Label" parent="#SearchPanel"]
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -81.0
+offset_top = -62.0
+offset_right = 81.0
+offset_bottom = -16.0
+grow_horizontal = 2
+grow_vertical = 0
+theme_override_font_sizes/font_size = 35
+text = "Категории"
+
+[node name="Timer" type="Timer" parent="."]
+wait_time = 2.0
+one_shot = true

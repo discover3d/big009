@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="Autorized" load_steps=2 format=3 uid="uid://0rdtdkenv7w2"]
+
+[ext_resource type="Script" path="res://Resources/Autorized.gd" id="1_atoid"]
+
+[resource]
+script = ExtResource("1_atoid")
+Name = "Dio"
+Surname = "Irite"
+Fatherhood = "Riotovich"
+Telephone = "1233211"
+Email = "dir@gmail.com"
+Login = "dir"
+Password = "123321"
+Role = "Buyer"

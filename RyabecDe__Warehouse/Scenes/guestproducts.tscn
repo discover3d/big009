@@ -1,0 +1,438 @@
+[gd_scene load_steps=16 format=3 uid="uid://djt6e23plgxw2"]
+
+[ext_resource type="Shader" path="res://Shader/gradient.gdshader" id="1_e7c20"]
+[ext_resource type="Theme" uid="uid://bfkl3ylqsx28k" path="res://Themes/ProductTheme.tres" id="1_nn6v4"]
+[ext_resource type="Script" path="res://Scripts/productsoutput.gd" id="2_6uh2a"]
+[ext_resource type="Texture2D" uid="uid://b2m5j60tqbbbq" path="res://Icons/search.png" id="3_yww0h"]
+[ext_resource type="Texture2D" uid="uid://bydqa8r1mm778" path="res://Icons/icon.png" id="5_80dvj"]
+[ext_resource type="Script" path="res://Scripts/PopupShow.gd" id="5_fdljs"]
+[ext_resource type="Texture2D" uid="uid://u7vwjinklq5m" path="res://Icons/sortdown.png" id="6_ui0ds"]
+[ext_resource type="Texture2D" uid="uid://b56chl1vxmcis" path="res://Icons/sortup.png" id="7_foocg"]
+[ext_resource type="Theme" uid="uid://cgx8le3k3ns2y" path="res://Themes/Theme.tres" id="9_1vx4q"]
+[ext_resource type="Script" path="res://Scripts/Popup.gd" id="10_hrqlm"]
+[ext_resource type="Texture2D" uid="uid://uttotv8ktq5s" path="res://Icons/back.png" id="11_msucf"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_8dwfj"]
+shader = ExtResource("1_e7c20")
+shader_parameter/color_to = Vector3(0.05, 0.05, 0.05)
+
+[sub_resource type="Animation" id="Animation_w130m"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Popup:visible")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Popup:size")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(202, 158)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Popup:position")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(475, 245)]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("Popup:rotation")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [0.0]
+}
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("Popup/VBoxContainer:visible")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+
+[sub_resource type="Animation" id="Animation_phony"]
+resource_name = "popup_show"
+length = 0.25
+step = 0.05
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Popup:visible")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.0243672),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [false, true]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Popup:size")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.25),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector2(36, 144), Vector2(202, 158)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Popup:position")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 0.25),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector2(558, 252), Vector2(475, 245)]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("Popup:rotation")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0, 0.25),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [0.0, 0.0]
+}
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("Popup/VBoxContainer:visible")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(0.15, 0.2),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [false, true]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_vd6g8"]
+_data = {
+"RESET": SubResource("Animation_w130m"),
+"popup_show": SubResource("Animation_phony")
+}
+
+[node name="Control" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("1_nn6v4")
+script = ExtResource("2_6uh2a")
+
+[node name="#BackgroundColor" type="ColorRect" parent="."]
+material = SubResource("ShaderMaterial_8dwfj")
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 217.0
+offset_top = 152.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.219608, 0.219608, 0.219608, 1)
+
+[node name="ScrollContainer" type="ScrollContainer" parent="#BackgroundColor"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 16.0
+offset_top = 20.0
+offset_right = -16.0
+offset_bottom = -20.0
+grow_horizontal = 2
+grow_vertical = 2
+horizontal_scroll_mode = 0
+
+[node name="VBoxContainer" type="VBoxContainer" parent="#BackgroundColor/ScrollContainer"]
+clip_contents = true
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+
+[node name="#SearchPanel" type="Panel" parent="."]
+self_modulate = Color(0.270588, 0.270588, 0.270588, 1)
+layout_mode = 1
+anchors_preset = 10
+anchor_right = 1.0
+offset_left = 217.0
+offset_bottom = 152.0
+grow_horizontal = 2
+
+[node name="LineEdit" type="LineEdit" parent="#SearchPanel"]
+layout_mode = 1
+anchors_preset = 10
+anchor_right = 1.0
+offset_left = 153.0
+offset_top = 30.0
+offset_right = -153.0
+offset_bottom = 58.0
+grow_horizontal = 2
+placeholder_text = "Поиск"
+
+[node name="TextureRect" type="TextureRect" parent="#SearchPanel/LineEdit"]
+self_modulate = Color(0.501961, 0.501961, 0.501961, 1)
+layout_mode = 1
+anchors_preset = 6
+anchor_left = 1.0
+anchor_top = 0.5
+anchor_right = 1.0
+anchor_bottom = 0.5
+offset_left = -30.0
+offset_top = -11.0
+offset_right = -8.0
+offset_bottom = 11.0
+grow_horizontal = 0
+grow_vertical = 2
+texture = ExtResource("3_yww0h")
+expand_mode = 1
+
+[node name="Button" type="Button" parent="#SearchPanel"]
+layout_mode = 1
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_left = 40.0
+offset_top = -64.0
+offset_right = 80.0
+offset_bottom = -24.0
+grow_vertical = 0
+icon = ExtResource("6_ui0ds")
+icon_alignment = 1
+expand_icon = true
+
+[node name="Button2" type="Button" parent="#SearchPanel"]
+layout_mode = 1
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_left = 96.0
+offset_top = -64.0
+offset_right = 136.0
+offset_bottom = -24.0
+grow_vertical = 0
+icon = ExtResource("7_foocg")
+icon_alignment = 1
+expand_icon = true
+
+[node name="#FilterPanel" type="Panel" parent="."]
+self_modulate = Color(0.25098, 0.25098, 0.25098, 1)
+layout_mode = 1
+anchors_preset = 9
+anchor_bottom = 1.0
+offset_top = 152.0
+offset_right = 217.0
+grow_vertical = 2
+
+[node name="ScrollContainer" type="ScrollContainer" parent="#FilterPanel"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 8.0
+offset_top = 7.0
+offset_right = -8.0
+offset_bottom = -7.0
+grow_horizontal = 2
+grow_vertical = 2
+horizontal_scroll_mode = 0
+
+[node name="VBoxContainer" type="VBoxContainer" parent="#FilterPanel/ScrollContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+theme_override_constants/separation = 5
+
+[node name="Label" type="Label" parent="#FilterPanel/ScrollContainer/VBoxContainer"]
+layout_mode = 2
+text = "Категории:"
+
+[node name="MenuBar" type="OptionButton" parent="#FilterPanel/ScrollContainer/VBoxContainer"]
+custom_minimum_size = Vector2(0, 20)
+layout_mode = 2
+size_flags_horizontal = 3
+item_count = 2
+selected = 0
+popup/item_0/text = "Все категории"
+popup/item_0/id = 0
+popup/item_1/text = "Что-то"
+popup/item_1/id = 1
+
+[node name="Label2" type="Label" parent="#FilterPanel/ScrollContainer/VBoxContainer"]
+layout_mode = 2
+text = "Цена:"
+
+[node name="HBoxContainer" type="HBoxContainer" parent="#FilterPanel/ScrollContainer/VBoxContainer"]
+custom_minimum_size = Vector2(0, 20)
+layout_mode = 2
+size_flags_vertical = 0
+
+[node name="LineEdit" type="LineEdit" parent="#FilterPanel/ScrollContainer/VBoxContainer/HBoxContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_placeholder_color = Color(0.8, 0.8, 0.8, 1)
+placeholder_text = "От:"
+
+[node name="LineEdit2" type="LineEdit" parent="#FilterPanel/ScrollContainer/VBoxContainer/HBoxContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_placeholder_color = Color(0.8, 0.8, 0.8, 1)
+placeholder_text = "До:"
+
+[node name="Label3" type="Label" parent="#FilterPanel/ScrollContainer/VBoxContainer"]
+layout_mode = 2
+size_flags_vertical = 0
+text = "Сортировка:"
+
+[node name="MenuBar2" type="OptionButton" parent="#FilterPanel/ScrollContainer/VBoxContainer"]
+custom_minimum_size = Vector2(0, 20)
+layout_mode = 2
+size_flags_horizontal = 3
+item_count = 3
+selected = 0
+popup/item_0/text = "Без сортировки"
+popup/item_0/id = 0
+popup/item_1/text = "По убыванию"
+popup/item_1/id = 1
+popup/item_2/text = "По возрастанию"
+popup/item_2/id = 2
+
+[node name="#MenuPanel" type="Panel" parent="."]
+self_modulate = Color(0.301961, 0.301961, 0.301961, 1)
+layout_mode = 1
+offset_right = 217.0
+offset_bottom = 152.0
+
+[node name="TextureRect" type="TextureRect" parent="#MenuPanel"]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -41.5
+offset_top = -43.0
+offset_right = 41.5
+offset_bottom = 43.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("5_80dvj")
+expand_mode = 2
+script = ExtResource("5_fdljs")
+
+[node name="ColorRect" type="ColorRect" parent="."]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 0.235294)
+
+[node name="Popup" type="Panel" parent="."]
+visible = false
+self_modulate = Color(0.14902, 0.14902, 0.14902, 1)
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -101.0
+offset_top = -79.0
+offset_right = 101.0
+offset_bottom = 79.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("9_1vx4q")
+script = ExtResource("10_hrqlm")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="Popup"]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 5.0
+offset_top = 6.0
+offset_right = -5.0
+offset_bottom = -6.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_horizontal = 4
+
+[node name="Button" type="Button" parent="Popup/VBoxContainer"]
+process_mode = 3
+process_priority = 1
+custom_minimum_size = Vector2(20, 20)
+layout_mode = 2
+size_flags_horizontal = 0
+focus_mode = 1
+action_mode = 0
+icon = ExtResource("11_msucf")
+flat = true
+icon_alignment = 1
+expand_icon = true
+
+[node name="Label4" type="Button" parent="Popup/VBoxContainer"]
+custom_minimum_size = Vector2(20, 20)
+layout_mode = 2
+text = "О программе"
+
+[node name="Label5" type="Button" parent="Popup/VBoxContainer"]
+custom_minimum_size = Vector2(20, 20)
+layout_mode = 2
+text = "Выход из аккаунта"
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
+libraries = {
+"": SubResource("AnimationLibrary_vd6g8")
+}
+
+[node name="Timer" type="Timer" parent="."]
+wait_time = 2.0
+one_shot = true

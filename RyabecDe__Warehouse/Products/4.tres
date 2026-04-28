@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="Product" load_steps=2 format=3 uid="uid://cq3ch3txsv60e"]
+
+[ext_resource type="Script" path="res://Resources/Product.gd" id="1_qxdk6"]
+
+[resource]
+script = ExtResource("1_qxdk6")
+Name = "Бумага А4 (500 шт)"
+Price = 500
+Producer = "PaperSquad"
+Category = "Канцтовары"
+id = 3

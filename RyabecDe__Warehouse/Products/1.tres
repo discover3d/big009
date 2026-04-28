@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="Product" load_steps=2 format=3 uid="uid://bqj56asx4dyyi"]
+
+[ext_resource type="Script" path="res://Resources/Product.gd" id="1_ht5ng"]
+
+[resource]
+script = ExtResource("1_ht5ng")
+Name = "Бумага А3 (500 шт)"
+Price = 600
+Producer = "Inrox"
+Category = "Канцтовары"
+id = 0
